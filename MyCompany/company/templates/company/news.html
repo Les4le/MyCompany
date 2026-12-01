@@ -1,0 +1,31 @@
+{% extends "company/base.html" %}
+{% load company_filters %}
+{% block title %}{{ title }} — {{ company_name }}{% endblock %}
+{% block content %}
+  <h2>{{ subtitle }}</h2>
+  <p>{{ description }}</p>
+
+  {% with item_count=items|length %}
+    <p>Кількість новин: {{ item_count }}</p>
+    {% if item_count > 0 %}
+      {% for item in items %}
+        <article class="card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>Новин поки немає.</p>
+    {% endif %}
+  {% endwith %}
+
+  <section class="grid">
+    <h2>Факти про компанію</h2>
+    {% for fact in company_facts %}
+      <article class="card">
+        <p>{{ fact.label }}</p>
+        <p>{{ fact.value|format_data }}</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "company/base.html" %}
+{% load company_filters %}
+{% block title %}{{ title }} — {{ company_name }}{% endblock %}
+{% block content %}
+  <h2>{{ subtitle }}</h2>
+  <p>{{ description }}</p>
+
+  {% with contact_count=contacts|length %}
+    <h2>Представництва ({{ contact_count }})</h2>
+    {% if contact_count > 0 %}
+      {% for contact in contacts %}
+        <article class="card">
+          <h3>{{ contact.country|format_data }}</h3>
+          <p>{{ contact.city|format_data }}</p>
+          <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>Для цього регіону контактів поки немає.</p>
+    {% endif %}
+  {% endwith %}
+
+  <section class="grid">
+    <h2>Факти про компанію</h2>
+    {% for fact in company_facts %}
+      <article class="card">
+        <p>{{ fact.label }}</p>
+        <p>{{ fact.value|format_data }}</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

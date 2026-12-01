@@ -1,0 +1,68 @@
+{% load company_filters %}
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ company_name }}{% endblock %}</title>
+    <style>
+      /* Збережено початкове оформлення сайту з section.html */
+      body {
+        background-color: #1b1b1b;
+        color: white;
+        font-family: Arial;
+        margin: 40px;
+      }
+
+      h1 {
+        color: #4da6ff;
+      }
+
+      a {
+        color: #66b3ff;
+        margin-right: 15px;
+      }
+
+      .content {
+        background-color: #292929;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      .content h3 {
+        color: #4da6ff;
+      }
+
+      .panel {
+        margin-bottom: 20px;
+      }
+
+      .grid {
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        padding: 8px 0;
+      }
+
+      .muted {
+        color: #d0d0d0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>{{ title }}</h1>
+
+    <nav>
+      {% for link in navigation %}
+        <a href="{{ link.url }}">{{ link.label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

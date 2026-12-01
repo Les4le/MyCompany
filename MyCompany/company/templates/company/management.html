@@ -1,0 +1,32 @@
+{% extends "company/base.html" %}
+{% load company_filters %}
+{% block title %}{{ title }} — {{ company_name }}{% endblock %}
+{% block content %}
+  <h2>{{ subtitle }}</h2>
+  <p>{{ description }}</p>
+
+  {% with people=team_members %}
+    <h2>Наша команда ({{ people|length }})</h2>
+    {% if people %}
+      {% for person in people %}
+        <article class="card">
+          <h3>{{ person.name }}</h3>
+          <p>{{ person.role }}</p>
+          <p>Досвід: {{ person.experience }} років</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>Інформація про команду наразі відсутня.</p>
+    {% endif %}
+  {% endwith %}
+
+  <section class="grid">
+    <h2>Факти про компанію</h2>
+    {% for fact in company_facts %}
+      <article class="card">
+        <p>{{ fact.label }}</p>
+        <p>{{ fact.value|format_data }}</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
