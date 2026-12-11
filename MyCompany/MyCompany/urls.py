@@ -18,7 +18,9 @@ from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
+    path('dashboard/', include('company.dashboard_urls')),
     path('admin/', admin.site.urls),
     path('', include('company.urls')),
     path('media/', include('newsweb.urls')),
+    path('music/', include('music.urls')),
 ]

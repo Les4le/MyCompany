@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Library</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'music/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">music<span>.</span></div>
+      <nav>
+        <a href="#albums">Альбомы</a>
+        <a href="#artists">Исполнители</a>
+        <a href="#tracks">Треки</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <p class="small-title">ВАША МУЗЫКАЛЬНАЯ КОЛЛЕКЦИЯ</p>
+        <h1>Музыка, которую<br />стоит услышать.</h1>
+        <p>Небольшая библиотека любимых исполнителей и альбомов.</p>
+        <a href="#albums" class="main-button">Смотреть альбомы →</a>
+      </section>
+
+      <section id="albums">
+        <div class="section-heading">
+          <h2>Альбомы</h2>
+          <span>{{ albums.count }} альбомов</span>
+        </div>
+
+        <div class="album-grid">
+          {% for album in albums %}
+          <div class="album-card">
+            <div class="cover" style="background: {{ album.cover_color }}">
+              <span>♫</span>
+            </div>
+            <h3>{{ album.title }}</h3>
+            <p>{{ album.artist.name }} · {{ album.release_year }}</p>
+          </div>
+          {% empty %}
+          <p>Пока нет альбомов.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="artists">
+        <div class="section-heading">
+          <h2>Исполнители</h2>
+          <span>{{ artists.count }} исполнителей</span>
+        </div>
+
+        <div class="artist-list">
+          {% for artist in artists %}
+          <div class="artist">
+            <div>
+              <h3>{{ artist.name }}</h3>
+              <p>{{ artist.country }}</p>
+            </div>
+            <span>→</span>
+          </div>
+          {% empty %}
+          <p>Пока нет исполнителей.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="tracks">
+        <div class="section-heading">
+          <h2>Последние треки</h2>
+          <span>{{ tracks.count }} треков</span>
+        </div>
+
+        <div class="track-list">
+          {% for track in tracks %}
+          <div class="track">
+            <div class="track-number">
+              {{ forloop.counter|stringformat:"02d" }}
+            </div>
+            <div class="track-info">
+              <h3>{{ track.title }}</h3>
+              <p>{{ track.album.artist.name }} · {{ track.album.title }}</p>
+            </div>
+            <span class="genre">{{ track.genre }}</span>
+            <span class="duration">{{ track.duration }}</span>
+          </div>
+          {% empty %}
+          <p>Пока нет треков.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="logo">music<span>.</span></div>
+      <p>Music Library © 2026</p>
+    </footer>
+  </body>
+</html>

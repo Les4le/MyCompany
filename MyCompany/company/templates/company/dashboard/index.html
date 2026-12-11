@@ -1,0 +1,6 @@
+{% extends "company/dashboard/base.html" %}{% block content %}
+<section class="hero"><div><div class="eyebrow">SYSTEM OVERVIEW // 001</div><h1>КОНТРОЛЬ <em>КОМПАНІЇ</em></h1><p>Єдина панель керування даними організації.</p></div><div class="hero-mark">MC<span>_DB</span></div></section>
+<div class="stats">{% for label,value,slug in stats %}<a class="stat" href="{% url 'dashboard-records' slug %}"><span>{{ label }}</span><strong>{{ value|stringformat:"02d" }}</strong><small>DATABASE RECORDS ↗</small></a>{% endfor %}</div>
+<section class="section-head"><div><div class="eyebrow">DATABASE // TABLES</div><h2>МОДУЛІ СИСТЕМИ</h2></div><span class="live">● SYSTEM ONLINE</span></section>
+<div class="modules">{% for label,value,slug in stats %}<a class="module" href="{% url 'dashboard-records' slug %}"><span class="module-code">// 0{{ forloop.counter }}</span><h3>{{ label }}</h3><p>Перегляд, пошук та керування записами</p><b>ВІДКРИТИ МОДУЛЬ →</b></a>{% endfor %}</div>
+{% endblock %}

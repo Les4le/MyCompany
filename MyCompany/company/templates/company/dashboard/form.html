@@ -1,0 +1,4 @@
+{% extends "company/dashboard/base.html" %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">DATABASE // WRITE ACCESS</div><h1>{% if instance %}РЕДАГУВАТИ{% else %}НОВИЙ ЗАПИС{% endif %}</h1></div><a class="back" href="{% url 'dashboard-records' section %}">← НАЗАД ДО ТАБЛИЦІ</a></div>
+<form method="post" class="form-panel">{% csrf_token %}<div class="form-grid">{% for field in form %}<div class="form-field {% if field.field.widget.input_type == 'textarea' %}wide{% endif %}"><label>{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>{% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}<button class="btn submit">＋ ЗБЕРЕГТИ В БАЗІ</button></form>
+{% endblock %}
